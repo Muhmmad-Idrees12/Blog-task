@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post Explorer</title>
+    <meta name="description" content="Browse articles, open any post and read the comments underneath.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310302A'/%3E%3Cpath d='M9 10h14M9 16h14M9 22h8' stroke='%23F2A71B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://picsum.photos">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Reading progress (pure CSS, see style.css) -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="masthead">
+        <div class="masthead__inner">
+            <h1 class="masthead__title">Blog Post Explorer</h1>
+            <p class="masthead__deck">Read the latest articles and open any post to see what readers are saying.</p>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- script.js renders every post into this container (class name must stay) -->
+        <div class="posts-container" data-state="loading" aria-busy="true">
+            <!-- Posts yahan JavaScript se ayenge -->
+        </div>
+
+        <!-- Shown only while the posts are loading -->
+        <div class="feed-skeleton" aria-hidden="true">
+            <div class="sk-card sk-card--feature">
+                <div class="sk sk-media"></div>
+                <div class="sk-text">
+                    <div class="sk sk-line sk-line--title"></div>
+                    <div class="sk sk-line sk-line--title sk-line--short"></div>
+                    <div class="sk sk-line"></div>
+                    <div class="sk sk-line"></div>
+                    <div class="sk sk-line sk-line--btn"></div>
+                </div>
+            </div>
+            <div class="sk-card">
+                <div class="sk sk-media"></div>
+                <div class="sk-text">
+                    <div class="sk sk-line sk-line--title"></div>
+                    <div class="sk sk-line"></div>
+                    <div class="sk sk-line sk-line--short"></div>
+                    <div class="sk sk-line sk-line--btn"></div>
+                </div>
+            </div>
+            <div class="sk-card">
+                <div class="sk sk-media"></div>
+                <div class="sk-text">
+                    <div class="sk sk-line sk-line--title"></div>
+                    <div class="sk sk-line"></div>
+                    <div class="sk sk-line sk-line--short"></div>
+                    <div class="sk sk-line sk-line--btn"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shown only when the posts request fails -->
+        <div class="feed-error" role="alert">
+            <span class="feed-error__icon" aria-hidden="true">!</span>
+            <h2 class="feed-error__title">Posts couldn’t be loaded</h2>
+            <p class="feed-error__text">Check your internet connection, then try again.</p>
+            <button type="button" class="btn" data-feed-retry>Try again</button>
+        </div>
+
+        <!-- Load more (behaviour lives in enhancements.js) -->
+        <div class="feed-footer">
+            <p class="feed-count" aria-live="polite">
+                Showing <strong data-feed-shown>0</strong> of <strong data-feed-total>0</strong> posts
+            </p>
+            <div class="feed-meter" aria-hidden="true"><span></span></div>
+            <button type="button" class="btn btn--lg btn--stack" data-feed-more>Load more posts</button>
+            <p class="feed-end" data-feed-end hidden>You’ve reached the end of the list. <a href="#">Back to top</a></p>
+        </div>
+
+    </main>
+
+    <!-- Your original logic (unchanged) -->
+    <script src="script.js"></script>
+
+    <!-- Presentation layer only (images, Load More, states). Must come after script.js -->
+    <script src="enhancements.js"></script>
+</body>
+</html>
